@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей любимой 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe0ec,#fff5f8,#f8d9ff);
+    color: #85445f;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff82ad;
+    animation: fly 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,.9);
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 50px #d77ca633;
+    position: relative;
+}
+
+h1 {
+    color: #d65b91;
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 15px;
+    background: #ffe5ef;
+    color: #a74470;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #ffc9dd;
+    transform: scale(1.02);
+}
+
+button:disabled {
+    opacity: .7;
+    cursor: default;
+}
+
+.start {
+    background: #ed79a5;
+    color: white;
+}
+
+.hidden { display: none; }
+
+#message {
+    color: #d65b91;
+    min-height: 45px;
+    margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<section id="start">
+    <div style="font-size:55px">💗</div>
+    <h1>Для моей любимой</h1>
+    <p>
+        Любимая, я приготовил для тебя маленькую игру.
+        Попробуй угадать, за что я тебя полюбил.
+    </p>
+    <p>Только не подглядывай в моё сердце... ❤️</p>
+    <button class="start" onclick="begin()">Начать игру 💕</button>
+</section>
+
+<section id="game" class="hidden">
+    <p id="number"></p>
+    <h1 id="question"></h1>
+    <div id="answers"></div>
+    <p id="message"></p>
+</section>
+
+<section id="finish" class="hidden">
+    <div style="font-size:65px">💗</div>
+    <h1>Любимая, вот мой ответ...</h1>
+
+    <p>
+        Я полюбил тебя не за что-то одно.
+        Я полюбил твою улыбку, твои глаза,
+        твой шарм, твой голос и даже те маленькие
+        мелочи, которые ты сама в себе не замечаешь.
+    </p>
+
+    <p>
+        Мне нравится просто знать, что ты есть
+        в моей жизни. Нравится разговаривать с тобой,
+        смеяться, проводить время вместе и узнавать
+        тебя всё больше.
+    </p>
+
+    <h1>Я выбрал бы тебя снова и снова. ❤️</h1>
+
+    <p>Ты моя самая любимая девочка.</p>
+
+    <div style="font-size:40px">💞</div>
+
+    <button class="start" onclick="location.reload()">
+        Пройти ещё раз
+    </button>
+</section>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+    question: "За что я обратил на тебя внимание?",
+    answers: [
+        "За твою улыбку ❤️",
+        "За твои глаза",
+        "За твой шарм",
+        "За то, какая ты настоящая"
+    ],
+    message: "В тебе есть что-то такое, от чего невозможно отвести взгляд 💗"
+},
+
+{
+    question: "Что мне нравится в тебе больше всего?",
+    answers: [
+        "Твоя внешность",
+        "Твоя нежность",
+        "Твои милые привычки",
+        "Всё, что связано с тобой"
+    ],
+    message: "Мне нравится всё, что связано с тобой, любимая ❤️"
+},
+
+{
+    question: "Что я чувствую, когда ты рядом?",
+    answers: [
+        "Спокойствие",
+        "Счастье",
+        "Тепло",
+        "Всё сразу"
+    ],
+    message: "Рядом с тобой даже обычный день становится особенным 🥹"
+},
+
+{
+    question: "Что я больше всего хочу делать с тобой?",
+    answers: [
+        "Фармить ауру",
+        "Обниматься",
+        "Оказаться поближе к тебе ❤️",
+        "Создавать общие воспоминания"
+    ],
+    message: "А больше всего я хочу быть рядом с тобой, любимая 🥹💗"
+},
+
+{
+    question: "И последний вопрос, любимая...",
+    answers: [
+        "Потому что ты красивая",
+        "Потому что ты нежная",
+        "Потому что ты особенная",
+        "Потому что это именно ТЫ"
+    ],
+    message: "Потому что это ты. И другой причины мне не нужно 💗"
+}
+
+];
+
+let current = 0;
+
+function begin() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    let q = questions[current];
+
+    document.getElementById("number").innerText =
+        "Вопрос " + (current + 1) + " из " + questions.length;
+
+    document.getElementById("question").innerText = q.question;
+    document.getElementById("message").innerText = "";
+
+    let area = document.getElementById("answers");
+    area.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        let button = document.createElement("button");
+        button.innerText = answer;
+        button.onclick = nextQuestion;
+        area.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    document.getElementById("message").innerText =
+        questions[current].message;
+
+    let buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach(button => button.disabled = true);
+
+    setTimeout(() => {
+        current++;
+
+        if (current < questions.length) {
+            showQuestion();
+        } else {
+            document.getElementById("game").classList.add("hidden");
+            document.getElementById("finish").classList.remove("hidden");
+        }
+    }, 1700);
+}
+
+setInterval(() => {
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}, 500);
+
+</script>
+
+</body>
+</html>
